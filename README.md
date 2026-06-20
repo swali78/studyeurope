@@ -62,6 +62,52 @@ Country, Course, Destination, Type) to the Sheet automatically.
 npm install
 npm run dev      # http://localhost:3000
 npm run build    # production build
+npm start        # run the production build locally
 ```
 
 > Demo / proof-of-concept. All data is mock data for illustration.
+
+## Deployment
+
+The app is a standard Next.js 15 App Router project — it runs on any platform that
+supports Node.js. **Vercel** (made by the Next.js team) is the simplest.
+
+### Deploy on Vercel (recommended)
+
+1. Push to GitHub (already done: `github.com/swali78/studyeurope`).
+2. Go to **[vercel.com](https://vercel.com) → Add New → Project → Import** the repo.
+3. Vercel auto-detects Next.js — no build config needed. Click **Deploy**.
+4. You get a live URL like `https://studyeurope.vercel.app` to share with the client.
+
+### Environment variables (production)
+
+`.env.local` is **not** committed, so set the lead-capture vars in your host before
+real leads can reach the Sheet. On Vercel: **Project → Settings → Environment Variables**.
+
+| Variable | Required | Description |
+|----------|----------|-------------|
+| `GOOGLE_SHEETS_WEBHOOK_URL` | for live leads | Apps Script Web App `…/exec` URL (see *Lead capture setup*) |
+| `GOOGLE_SHEETS_SHARED_SECRET` | optional | Must match `SHARED_SECRET` in the Apps Script |
+
+Add them to the **Production** (and Preview, if desired) environment, then **redeploy**.
+Until they're set the site still works — submissions succeed and log a warning instead of
+writing to the Sheet (graceful fallback).
+
+### Other hosts
+
+Any Node host works (Render, Railway, Netlify, a VPS, etc.):
+
+```bash
+npm install
+npm run build
+npm start         # serves on $PORT (default 3000)
+```
+
+Set the same environment variables in the host's dashboard. No database is required —
+state is client-side (localStorage) and leads are delivered to Google Sheets.
+
+### Build check
+
+```bash
+npm run build     # should complete with no type or lint errors
+```
